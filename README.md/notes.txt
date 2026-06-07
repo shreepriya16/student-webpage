@@ -1,0 +1,73 @@
+Student Webpage Project (Express + SQLite)
+📌 Project Goal
+Build a simple full‑stack app where:
+
+A frontend form collects student details (name, regno).
+
+An Express.js backend handles requests.
+
+A SQLite database stores student records.
+
+Data can be inspected using the SQLite CLI.
+_______________________________________________________________________________________________
+#folder structure
+student-webpage/
+├── backend/
+│   ├── server.js        # Express backend
+│   └── students.db      # SQLite database file
+├── frontend/
+│   └── index.html       # Frontend form
+├── sqlite3.exe          # SQLite CLI tool (Windows)
+├── package.json
+└── README.md / notes.txt
+_______________________________________________________________________________________________________
+#running the Project
+1.initialize : npm init -y
+npm install express sqlite3
+2.start the server : node server.js
+3.open in browser : http://localhost:3000/
+__________________________________________________________________________________________________________
+#SQLite Setup on Windows
+Download sqlite-tools-win32-x86.zip from SQLite Download Page.
+
+Extract → you’ll see sqlite3.exe.
+
+Place sqlite3.exe in your project folder.
+
+Run from PowerShell:
+
+powershell
+.\sqlite3.exe backend\students.db
+Inspecting the Database
+Inside the SQLite shell (sqlite> prompt):
+
+sql
+.tables
+.schema students
+SELECT * FROM students;
+Example Output
+Code
+sqlite> .tables
+students
+
+sqlite> .schema students
+CREATE TABLE students (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT,
+  regno TEXT
+);
+
+sqlite> SELECT * FROM students;
+1|Alice|12345
+2|Bob|6789
+________________________________________________________________________________________________________________
+# y each part was used?
+Express GET / → serves the webpage.
+
+Express POST /students → handles form submission and inserts into DB.
+
+SQLite → lightweight database for student records.
+
+sqlite3.exe → lets us inspect DB contents directly.
+
+Frontend form → user input for name and regno.
